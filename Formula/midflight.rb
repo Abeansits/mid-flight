@@ -1,8 +1,8 @@
 class Midflight < Formula
   desc "On-demand consult with Codex, Gemini, Antigravity, OpenCode, Oz, Grok, or Claude"
   homepage "https://github.com/Abeansits/mid-flight"
-  url "https://github.com/Abeansits/mid-flight/archive/refs/tags/v1.19.2.tar.gz"
-  sha256 "0797ab7cece987943fff5c14efc68dc41c8fbe75f49bc82cfcd4278666cbb5a5"
+  url "https://github.com/Abeansits/mid-flight/archive/refs/tags/v1.20.0.tar.gz"
+  sha256 "7f8428f362eb5e7cd553a4450535d0dba2612c19695f9460b610fa2b3398fa30"
   license "MIT"
   head "https://github.com/Abeansits/mid-flight.git", branch: "main"
 

@@ -530,7 +530,7 @@ On macOS, `shasum -a 256 /tmp/midflight.tar.gz` prints the same digest.
 
 `publish` refuses unless local `main` is clean and up to date. Tag from `main`, not a feature branch.
 
-`Formula/midflight.rb` currently installs `v1.19.2`. `brew upgrade` stays on that tag until the formula change for a newer tag is on `main`.
+`Formula/midflight.rb` currently installs `v1.20.0`. `brew upgrade` stays on that tag until the formula change for a newer tag is on `main`.
 
 #### Release smoke check
 
