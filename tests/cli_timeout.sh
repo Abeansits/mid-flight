@@ -95,7 +95,7 @@ assert_eq "Error: timed out after 2s waiting for provider response" "$stdout" \
   "stdout should be the timeout sentence"
 stderr_msgs="$(printf '%s\n' "$stderr" | grep -c 'midflight: timed out after 2s waiting for provider response' || true)"
 assert_eq "1" "$stderr_msgs" "stderr timeout line should be printed once"
-if printf '%s\n' "$stdout" | grep -q 'midflight: timed out after 2s'; then
+if grep -q 'midflight: timed out after 2s' <<< "$stdout"; then
   echo "FAIL: the stderr timeout line leaked onto stdout" >&2
   exit 1
 fi
@@ -107,7 +107,7 @@ assert_pid_gone "$TEST_DIR/provider_child.pid" "provider child"
 # call (expected, on stderr); our watchdog (redirected + reaped) must not add
 # extra noise. Main proof: the timeout sentence is on stdout and we did not
 # get the SLOW-RESPONSE.
-if printf '%s\n' "$stdout" "$stderr" | grep -qi 'SLOW-RESPONSE'; then
+if grep -qi 'SLOW-RESPONSE' <<< "$stdout"$'\n'"$stderr"; then
   echo "FAIL: slow stub response should not have been produced (kill did not happen in time)" >&2
   exit 1
 fi
@@ -136,12 +136,12 @@ while [ "$fast_round" -lt 20 ]; do
   assert_eq "1" "$status" "provider failure under --timeout must exit 1 (round $fast_round)"
   assert_contains "$output" "provider exploded" "provider error should be visible (round $fast_round)"
   assert_contains "$output" "Codex query failed" "engine should report the provider failure (round $fast_round)"
-  if echo "$output" | grep -q 'Killed'; then
+  if grep -q 'Killed' <<< "$output"; then
     echo "FAIL: fast failure under --timeout must not emit watchdog Killed noise (round $fast_round)" >&2
     echo "Output: $output" >&2
     exit 1
   fi
-  if echo "$output" | grep -q 'timed out'; then
+  if grep -q 'timed out' <<< "$output"; then
     echo "FAIL: a fast provider failure must not be reported as a timeout (round $fast_round)" >&2
     exit 1
   fi
@@ -158,7 +158,7 @@ while [ "$fast_round" -lt 20 ]; do
   set -e
   assert_eq "0" "$status" "provider that finishes before the deadline should exit 0 (round $fast_round)"
   assert_contains "$output" "fast-ok" "successful provider output should be printed (round $fast_round)"
-  if echo "$output" | grep -q 'timed out'; then
+  if grep -q 'timed out' <<< "$output"; then
     echo "FAIL: success before the deadline must not print a timeout (round $fast_round)" >&2
     exit 1
   fi
