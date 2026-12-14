@@ -24,11 +24,16 @@ cd mid-flight
 ./bin/midflight --version
 ```
 
-To run the checkout from anywhere, point the host skills at it:
+To test your working copy from anywhere, put the checkout's `bin/` first on `PATH`:
 
 ```bash
-export MIDFLIGHT_ROOT="$(pwd)"
+export PATH="$PWD/bin:$PATH"
+midflight --version
 ```
+
+The Codex, Grok Build, and Cursor host skills use `midflight` on `PATH` before `MIDFLIGHT_ROOT`. If a Homebrew or other installed `midflight` is on `PATH`, the skills run that copy instead of your checkout unless the checkout's `bin/` comes first. Run the export in the shell that starts the host, then restart the host so it picks up the new `PATH`.
+
+`MIDFLIGHT_ROOT` only tells an already installed skill where a checkout is. It does not install a skill. To install or link a host skill, follow [Install](README.md#install--five-doors-same-engine) in the README.
 
 ## Running the tests
 
@@ -38,13 +43,15 @@ bash tests/run_all.sh
 
 `tests/run_all.sh` runs `shellcheck` over the shell scripts when it is installed, then every `tests/query_*.sh`, `tests/cli_*.sh`, and `tests/host_*.sh` file. Run one file directly with `bash tests/cli_help_version.sh`.
 
+Known issue: with shellcheck 0.12 or newer installed locally, `bash tests/run_all.sh` currently stops at `SC2337` warnings in existing test files before it runs the tests. The same warnings are on `main`, and CI passes. If you hit this, run the test files directly, for example `for t in tests/query_*.sh tests/cli_*.sh tests/host_*.sh; do bash "$t" || break; done`, or run `tests/run_all.sh` with `shellcheck` removed from `PATH` for that command.
+
 To match the CI syntax check:
 
 ```bash
 find scripts tests -name '*.sh' -print0 | xargs -0 -n1 bash -n
 ```
 
-The `Shell Tests` workflow (`.github/workflows/shell-tests.yml`) runs on every pull request and on pushes to `main`, on `ubuntu-latest` and `macos-latest`. It must pass before a PR is merged.
+The `Shell Tests` workflow (`.github/workflows/shell-tests.yml`) runs on every pull request and on pushes to `main`, on `ubuntu-latest` and `macos-latest`. Please make sure CI is green on your PR.
 
 If you change behavior, add or update a test. If you change a host adapter under `hosts/`, keep the adapters in step; `tests/host_adapter_parity.sh` checks that.
 

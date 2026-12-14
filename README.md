@@ -12,10 +12,10 @@
 
 **At a glance**
 
-- **Latest release:** [v1.20.0](https://github.com/Abeansits/mid-flight/releases/tag/v1.20.0). The badge above always shows the newest one.
+- **Latest release:** see the [latest release](https://github.com/Abeansits/mid-flight/releases/latest). The badge above shows its version.
 - **Install:** Homebrew tap, `brew tap Abeansits/mid-flight https://github.com/Abeansits/mid-flight` then `brew install Abeansits/mid-flight/midflight`; or the Claude Code plugin, `claude plugin marketplace add Abeansits/mid-flight` then `claude plugin install mid-flight@mid-flight`. Other hosts are in [Install](#install--five-doors-same-engine).
 - **License:** [MIT](LICENSE).
-- **Maintenance:** actively maintained. Changes land through pull requests, and each [release](https://github.com/Abeansits/mid-flight/releases) lists what changed. Plans are in [ROADMAP.md](ROADMAP.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+- **Maintenance:** actively maintained. Changes land through pull requests, and each [release](https://github.com/Abeansits/mid-flight/releases) lists what changed. Plans are in [ROADMAP.md](https://github.com/Abeansits/mid-flight/blob/main/ROADMAP.md). To contribute, see [CONTRIBUTING.md](https://github.com/Abeansits/mid-flight/blob/main/CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](https://github.com/Abeansits/mid-flight/blob/main/SECURITY.md).
 
 ```text
 >be me
@@ -144,12 +144,13 @@ To track `main` instead of the tagged release:
 brew install --HEAD Abeansits/mid-flight/midflight
 ```
 
-**Clone (no Homebrew).** From that checkout, `./bin/midflight` finds the engine next to itself. Host skills use the same checkout when `MIDFLIGHT_ROOT` points at it.
+**Clone (no Homebrew).** From that checkout, `./bin/midflight` finds the engine next to itself. The Codex, Grok Build, and Cursor host skills use `midflight` on `PATH` before `MIDFLIGHT_ROOT`, so if an installed `midflight` is on `PATH`, put the checkout's `bin/` first to make the skills use the checkout.
 
 ```bash
 git clone https://github.com/Abeansits/mid-flight.git
 cd mid-flight
 ./bin/midflight --version
+export PATH="$PWD/bin:$PATH"
 export MIDFLIGHT_ROOT="$(pwd)"
 ```
 
