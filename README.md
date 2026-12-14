@@ -10,6 +10,13 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/Abeansits/mid-flight?style=flat-square"></a>
 </p>
 
+**At a glance**
+
+- **Latest release:** [v1.20.0](https://github.com/Abeansits/mid-flight/releases/tag/v1.20.0). The badge above always shows the newest one.
+- **Install:** Homebrew tap, `brew tap Abeansits/mid-flight https://github.com/Abeansits/mid-flight` then `brew install Abeansits/mid-flight/midflight`; or the Claude Code plugin, `claude plugin marketplace add Abeansits/mid-flight` then `claude plugin install mid-flight@mid-flight`. Other hosts are in [Install](#install--five-doors-same-engine).
+- **License:** [MIT](LICENSE).
+- **Maintenance:** actively maintained. Changes land through pull requests, and each [release](https://github.com/Abeansits/mid-flight/releases) lists what changed. Plans are in [ROADMAP.md](ROADMAP.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ```text
 >be me
 >three hours into the refactor
