@@ -152,7 +152,7 @@ opencode_format=default
 EOF
 stderr="$(run_query "$QUERY_FILE" consult 2>&1 >/dev/null)"
 assert_eq "" "$(cat "$TEST_DIR/opencode_model.txt")" "v2 should leave the CLI default model intact for the built-in variant"
-if printf '%s\n' "$stderr" | grep -q "ignored without opencode_model"; then
+if grep -q "ignored without opencode_model" <<< "$stderr"; then
   echo "FAIL: built-in variant high should not warn when no model is set" >&2
   printf '%s\n' "$stderr" >&2
   exit 1
