@@ -43,7 +43,7 @@ bash tests/run_all.sh
 
 `tests/run_all.sh` runs `shellcheck` over the shell scripts when it is installed, then every `tests/query_*.sh`, `tests/cli_*.sh`, and `tests/host_*.sh` file. Run one file directly with `bash tests/cli_help_version.sh`.
 
-Known issue: with shellcheck 0.12 or newer installed locally, `bash tests/run_all.sh` currently stops at `SC2337` warnings in existing test files before it runs the tests. The same warnings are on `main`, and CI passes. If you hit this, run the test files directly, for example `for t in tests/query_*.sh tests/cli_*.sh tests/host_*.sh; do bash "$t" || break; done`, or run `tests/run_all.sh` with `shellcheck` removed from `PATH` for that command.
+Known issue: with shellcheck 0.12 or newer installed locally, `bash tests/run_all.sh` currently stops at `SC2337` warnings in existing test files before it runs the tests. The same warnings are on `main`, and they also make the macos-latest Shell Tests CI job fail until they are fixed in [#97](https://github.com/Abeansits/mid-flight/pull/97). If you hit this, run the test files directly, for example `for t in tests/query_*.sh tests/cli_*.sh tests/host_*.sh; do bash "$t" || break; done`, or run `tests/run_all.sh` with `shellcheck` removed from `PATH` for that command.
 
 To match the CI syntax check:
 
